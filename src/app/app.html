@@ -1,0 +1,64 @@
+<main class="page-shell">
+  <section class="container">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Rotina Organizada</p>
+        <h1>Minha lista de tarefas</h1>
+        
+      </div>
+
+      <div class="stats">
+        <article class="stat-card">
+          <span>Total</span>
+          <strong>{{ totalTarefas }}</strong>
+        </article>
+        <article class="stat-card">
+          <span>Pendentes</span>
+          <strong>{{ tarefasPendentes }}</strong>
+        </article>
+        <article class="stat-card">
+          <span>Concluidas</span>
+          <strong>{{ tarefasConcluidas }}</strong>
+        </article>
+      </div>
+    </div>
+
+    <section class="todo-board">
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Digite uma nova tarefa"
+          [(ngModel)]="novaTarefa"
+          (keydown.enter)="adicionarTarefa()"
+        />
+        <button class="primary-button" (click)="adicionarTarefa()">Adicionar</button>
+      </div>
+
+      <p *ngIf="tarefas.length === 0" class="empty-state">
+        Sua lista esta vazia. Adicione a primeira tarefa para comecar com tudo.
+      </p>
+
+      <ul class="task-list" *ngIf="tarefas.length > 0">
+        <li
+          *ngFor="let tarefa of tarefas; let i = index"
+          class="task-item"
+          [class.task-item--done]="tarefa.concluida"
+        >
+          <div class="task-content">
+            <span class="task-status">{{ tarefa.concluida ? 'Concluida' : 'Em andamento' }}</span>
+            <span class="task-name" [class.concluida]="tarefa.concluida">
+              {{ tarefa.nome }}
+            </span>
+          </div>
+
+          <div class="botoes">
+            <button class="icon-button success" (click)="concluirTarefa(i)">
+              {{ tarefa.concluida ? 'Desfazer' : 'Concluir' }}
+            </button>
+            <button class="icon-button danger" (click)="removerTarefa(i)">Remover</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </section>
+</main>
